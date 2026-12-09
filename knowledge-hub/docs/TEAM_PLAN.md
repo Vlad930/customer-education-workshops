@@ -4,23 +4,23 @@ Enterprise Knowledge and Document Intelligence Hub. Draft for team review; nothi
 
 ## Work split (6 people)
 
-| # | Track | Owns | Delivers |
-|---|-------|------|----------|
-| 1 | Data lead | Corpus and ground truth | Generates the synthetic data, runs `check.mjs`, reviews the 30 questions, the 3 conflicts and the 5 "not found" cases. |
-| 2 | Ingestion | Parsing and chunking | Reads docs and `documents_metadata.csv`; emits chunks that keep `doc_id`, `version`, `supersedes`. |
-| 3 | Retrieval | Index and search | Local or in-memory index, ranking that prefers newer versions, `search(query)`, mocked MCP-style search tool. |
-| 4 | Answering | Grounded generation | Prompt and `answer(question)`: cites `doc_id`, flags conflicts, returns "not found" instead of guessing. |
-| 5 | Eval | Evaluation | Runner that scores the 30 questions by category and citation accuracy; writes the report; runs sweeps in cloud agents. |
-| 6 | Interface and docs | UI, rules, demo | CLI or web UI, `.cursor/rules`, architecture doc, Milestone 3 demo script. |
+| # | Track | Owner | Owns | Delivers |
+|---|-------|-------|------|----------|
+| 1 | Data lead | Andres | Corpus and ground truth | Generates the synthetic data, runs `check.mjs`, reviews the 30 questions, the 3 conflicts and the 5 "not found" cases. |
+| 2 | Ingestion | Petr | Parsing and chunking | Reads docs and `documents_metadata.csv`; emits chunks that keep `doc_id`, `version`, `supersedes`. |
+| 3 | Retrieval | Mert | Index and search | Local or in-memory index, ranking that prefers newer versions, `search(query)`, mocked MCP-style search tool. |
+| 4 | Answering | Budimir | Grounded generation | Prompt and `answer(question)`: cites `doc_id`, flags conflicts, returns "not found" instead of guessing. |
+| 5 | Eval | Darja | Evaluation | Runner that scores the 30 questions by category and citation accuracy; writes the report; runs sweeps in cloud agents. |
+| 6 | Interface and docs | Vladimir | UI, rules, demo | CLI or web UI, `.cursor/rules`, architecture doc, Milestone 3 demo script. |
 
 ## Decisions to agree first (about 30 minutes)
 
-- [ ] Stack: TypeScript or Python
-- [ ] Interface: CLI, web UI or chat panel
+- [x] Stack: TypeScript (default; change only if the team objects)
+- [x] Interface: CLI first, web UI later if time allows
 - [ ] LLM for answer generation, and where its key lives (Cloud Agents secret)
-- [ ] Index: in-memory vs. embedded store (e.g. SQLite)
-- [ ] Owner for each track above
-- [ ] Branching: feature branches, PRs into `main`, one reviewer each, no direct pushes
+- [x] Index: in-memory first; embedded store (e.g. SQLite) only if needed
+- [x] Owner for each track above
+- [x] Branching: feature branches, PRs into `main`, one reviewer each, no direct pushes
 
 ## Interface contracts (proposed)
 
@@ -55,3 +55,14 @@ Answer:
 
 - Confirm `mck-playground-emu/mck-customer-education-workshops-group-5` is the team repo and fix org access for the cloud agent.
 - Move this folder into the team repo once access works.
+
+## First tasks (next 60 to 90 minutes)
+
+- **Andres:** open the corpus PR into `main` (branch `cursor/enterprise-knowledge-corpus-61be`), run `check.mjs`, post the result.
+- **Petr:** read the docs and `documents_metadata.csv`; output chunks with `doc_id`, `version`, `supersedes`.
+- **Mert:** build `search(query, k)` over the chunks, in memory, preferring newer versions.
+- **Budimir:** write the grounded-answer prompt and `answer()`; cite a `doc_id` or return `not_found`.
+- **Darja:** load the 30 questions and score them; report pass rate by category, even with a dummy answerer.
+- **Vladimir:** repo skeleton, `.cursor/rules`, a simple CLI; coordinate and unblock.
+
+Check-in after about 90 minutes. Post what you have, even if rough. Anyone blocked posts in the channel.
