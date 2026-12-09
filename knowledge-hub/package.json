@@ -1,0 +1,17 @@
+{
+  "name": "knowledge-hub",
+  "private": true,
+  "type": "module",
+  "description": "Enterprise Knowledge and Document Intelligence Hub (Use Case 1)",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "ask": "node src/cli.ts ask",
+    "ingest": "node src/cli.ts ingest",
+    "eval": "node src/cli.ts eval",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}

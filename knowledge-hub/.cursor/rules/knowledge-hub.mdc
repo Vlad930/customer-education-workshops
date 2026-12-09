@@ -1,0 +1,24 @@
+---
+description: Knowledge Hub data handling, citation policy, and conventions
+alwaysApply: true
+---
+
+# Knowledge Hub rules
+
+## Data handling
+- The app reads only `use-case-data/use_case_1_enterprise_knowledge/inputs/`.
+- Only `src/evaluate.ts` and eval tooling may read `ground_truth/`. Never feed expected answers or `source_doc_ids` into retrieval or prompts.
+- All data is fictional. No external calls to fetch documents. Emails use `.example` domains.
+
+## Citation policy
+- Every claim in an answer cites at least one `doc_id` with a `section` and a short verbatim `quote`.
+- If the retrieved chunks do not support an answer, return `status: "not_found"`. Never guess.
+- When documents conflict: prefer the newest `version`/`date`, name the older doc, and set `status: "conflict"` with `conflicts` listing both `doc_id`s. Flag unmarked conflicts between teams too.
+
+## Contracts
+- Types in `src/types.ts` are the shared contract (Chunk, SearchResult, Answer). Change them only via a PR that tells the whole team.
+
+## Conventions
+- TypeScript, Node >= 22.18, run with `node src/cli.ts` (no build step). Use `.ts` extensions in imports.
+- Zero runtime dependencies unless the team agrees. Keep each owner's work in their own file.
+- Feature branches, PRs into `main`, one reviewer, no direct pushes.
